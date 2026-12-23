@@ -1,6 +1,6 @@
 ---
 name: use-revenue-scout
-description: Use Revenue Scout when the user asks to read their saved social media leads, inspect source evidence, review Finder searches, prepare replies, update their lead pipeline, work with individually approved outreach, or review and launch a prepared campaign.
+description: Use Revenue Scout when the user asks to read their saved social media leads, inspect source evidence, review Finder searches, prepare replies, update their lead pipeline, work with individually approved outreach, create or edit a campaign draft, or review and launch a prepared campaign.
 ---
 
 Use the Revenue Scout MCP connection. If authorization is required, ask the user to connect their Revenue Scout account through the client's sign-in interface. Never request an API key, password, refresh token, or OAuth client secret in chat.
@@ -20,9 +20,10 @@ For Gmail outreach, include a clear way to opt out in the draft, such as replyin
 ## Campaign setup
 
 1. If the connected brand offers campaign setup, use `rs_read_campaign_draft` to get its exact workspace, draft ID, revision and generation. If access is missing, ask the user to review the optional campaign setup permission for that brand.
-2. Use `rs_review_campaign_launch` with the saved draft reference. If the review says the draft needs attention, show the returned guidance and direct the user to the connected brand in Revenue Scout. Phrase preparation and legacy billing review take place there.
-3. Show the active phrases, saved phrases, exclusions, platforms, search schedule and credits per captured result. Explain that results can use credits even when they do not become leads. Ask the user whether to launch this exact review.
-4. Call `rs_launch_campaign` with the reviewed reference and review hash only after the user explicitly approves. Set `approveLaunch` to true. After an uncertain result, retry with the same reference and hash. If the draft or rate changed, get a fresh review and ask for approval again.
-5. Report the returned campaign ID. Use an authorized status or saved-results tool before claiming searches ran or produced leads.
+2. When the user asks to create or edit a draft, use `rs_save_campaign_draft` with the workspace, generation and draft version from the read. For a brand awaiting its first campaign with no saved draft, use `setupId: null` and `revision: 0`. Send only the setup fields the user wants to change. Use the saved reference returned by the tool for the next step. If the version changed, read the draft again before saving.
+3. Use `rs_review_campaign_launch` with the saved draft reference. If the review says the draft needs attention, show the returned guidance and direct the user to the connected brand in Revenue Scout. Phrase preparation and legacy billing review take place there.
+4. Show the active phrases, saved phrases, exclusions, platforms, search schedule and credits per captured result. Explain that results can use credits even when they do not become leads. Ask the user whether to launch this exact review.
+5. Call `rs_launch_campaign` with the reviewed reference and review hash only after the user explicitly approves. Set `approveLaunch` to true. After an uncertain result, retry with the same reference and hash. If the draft or rate changed, get a fresh review and ask for approval again.
+6. Report the returned campaign ID. Use an authorized status or saved-results tool before claiming searches ran or produced leads.
 
 Account settings, API & MCP, lists the connection as an OAuth credential. The user can revoke it there. Refreshing does not extend the approved connection expiry. Existing API-key integrations remain available.

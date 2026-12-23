@@ -3,11 +3,12 @@
   "owner": {
     "name": "Akii Technologies, Ltd"
   },
+  "description": "Find social media leads, manage campaigns, research prospects and handle outreach. Review source posts and publish replies yourself. You approve each campaign launch and email. Give Gmail recipients a way to opt out and block further outreach when they do.",
   "plugins": [
     {
       "name": "revenue-scout",
       "source": "./plugins/revenue-scout",
-      "description": "Work with your Revenue Scout leads and reviewed sales tasks."
+      "description": "Find social media leads, manage campaigns, research prospects and handle outreach. Review source posts and publish replies yourself. You approve each campaign launch and email. Give Gmail recipients a way to opt out and block further outreach when they do."
     }
   ]
 }

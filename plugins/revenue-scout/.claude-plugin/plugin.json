@@ -1,8 +1,8 @@
 {
   "name": "revenue-scout",
   "displayName": "Revenue Scout",
-  "version": "1.0.3",
-  "description": "Work with your Revenue Scout leads, evidence and reviewed sales tasks. Give Gmail recipients a clear way to opt out and block further outreach when they do.",
+  "version": "1.0.5",
+  "description": "Find social media leads, manage campaigns, research prospects and handle outreach. Review source posts and publish replies yourself. You approve each campaign launch and email. Give Gmail recipients a way to opt out and block further outreach when they do.",
   "author": { "name": "Akii Technologies, Ltd", "url": "https://revenuescout.ai" },
   "homepage": "https://revenuescout.ai/product/agents",
   "privacyPolicyUrl": "https://revenuescout.ai/privacy",
